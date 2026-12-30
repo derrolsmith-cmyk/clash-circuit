@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7efe2" />
+    <meta name="description" content="Clash Circuit — a competitive Toybox Arena prototype." />
+    <title>Clash Circuit — Toybox Arena</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="combat.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <section class="screen active menu-screen page-pad" id="menu-screen">
+        <header class="topbar">
+          <div class="brand-mark"><span class="brand-spark">✦</span><span>CLASH <i>CIRCUIT</i></span></div>
+          <button class="icon-button" aria-label="Open settings">•••</button>
+        </header>
+        <div class="menu-grid">
+          <div class="menu-copy">
+            <div class="eyebrow"><span class="live-dot"></span> SEASON 04 <span>•</span> TOYBOX ARENA</div>
+            <h1>Own the<br /><em>circuit.</em></h1>
+            <p class="lede">Quick hands. Big combos. Make your run legendary.</p>
+            <div class="menu-actions">
+              <button class="primary-button" data-action="start">PLAY RANKED <span>↗</span></button>
+              <button class="secondary-button" data-action="howto"><span class="play-triangle">▶</span> HOW TO PLAY</button>
+            </div>
+            <div class="season-card">
+              <div class="season-orb"><span>04</span></div>
+              <div><small>RANKED CIRCUIT</small><strong>Gold League</strong><div class="progress"><span style="width: 72%"></span></div></div>
+              <span class="league-badge">✦</span>
+            </div>
+          </div>
+          <div class="hero-stage" aria-label="Nova champion preview">
+            <div class="stage-label"><span>01</span> CHAMPION PREVIEW</div>
+            <div class="stage-ring ring-back"></div><div class="stage-ring ring-front"></div><div class="hero-shadow"></div>
+            <img class="nova-portrait" src="assets/nova.png" alt="Nova, the sprint-class champion" />
+            <div class="hero-character">
+              <div class="hero-hair"><span></span><span></span><span></span></div>
+              <div class="hero-face"><span class="visor"></span><span class="cheek"></span></div>
+              <div class="hero-body"><div class="hero-jacket"></div><div class="hero-badge">C</div><div class="hero-belt"></div></div>
+              <div class="hero-arm arm-left"></div><div class="hero-arm arm-right"></div><div class="hero-leg leg-left"></div><div class="hero-leg leg-right"></div>
+            </div>
+            <div class="hero-name"><span>★</span> NOVA <small>SPRINT CLASS</small></div>
+            <div class="stat-chip chip-one"><span>⚡</span><b>92</b><small>SPEED</small></div>
+            <div class="stat-chip chip-two"><span>◈</span><b>78</b><small>STYLE</small></div>
+          </div>
+        </div>
+        <nav class="bottom-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-action="menu"><span>⌂</span>HOME</button><button class="nav-item" data-action="loadout"><span>♢</span>LOADOUT</button><button class="nav-item" data-action="ranked"><span>♛</span>RANKED</button><button class="nav-item" data-action="profile"><span>◉</span>PROFILE</button>
+        </nav>
+      </section>
+
+      <section class="screen match-screen page-pad" id="match-screen">
+        <header class="match-header"><button class="back-button" data-action="menu" aria-label="Leave match">←</button><div class="match-title"><span>RANKED RUN <b data-match-number>04</b></span><strong>TOYBOX ARENA</strong></div><div class="timer-pill"><span class="pulse-dot"></span><span data-timer>00:45</span></div></header>
+        <div class="score-strip"><div><small>YOU</small><strong class="score-blue" data-score>1,280</strong></div><div class="round-mark"><span></span> ROUND 01 <span></span></div><div class="opponent-score"><small>RIVALS</small><strong data-rivals>4</strong></div></div>
+        <div class="arena" id="arena" role="application" aria-label="Arena. Tap or drag to move Nova.">
+          <div class="arena-grid"></div><div class="arena-center">✦</div><div class="lane lane-a"></div><div class="lane lane-b"></div><div class="lane lane-c"></div>
+          <div class="objective-badge"><small>CORE CHARGE</small><b data-charge>0 / 3</b></div>
+          <div class="pickup pickup-a" data-pickup-id="a">✦</div><div class="pickup pickup-b" data-pickup-id="b">⚡</div><div class="pickup pickup-c" data-pickup-id="c">◆</div>
+          <div class="bot bot-pink" data-enemy-id="kira" style="left: 18%; top: 28%"><span class="bot-health"></span><img class="bot-avatar" src="assets/nova.png" alt="" /><small>KIRA</small></div>
+          <div class="bot bot-blue" data-enemy-id="byte" style="left: 72%; top: 22%"><span class="bot-health"></span><img class="bot-avatar" src="assets/nova.png" alt="" /><small>BYTE</small></div>
+          <div class="bot bot-orange" data-enemy-id="rush" style="left: 77%; top: 67%"><span class="bot-health"></span><img class="bot-avatar" src="assets/nova.png" alt="" /><small>RUSH</small></div>
+          <div class="bot bot-green" data-enemy-id="mint" style="left: 23%; top: 73%"><span class="bot-health"></span><img class="bot-avatar" src="assets/nova.png" alt="" /><small>MINT</small></div>
+          <div class="player" id="player" style="left: 50%; top: 52%"><span class="player-aura"></span><img class="player-art" src="assets/nova.png" alt="Nova" /><small>NOVA</small></div>
+          <div class="combo-badge"><strong>x<span data-combo>3</span></strong><small>COMBO</small></div>
+          <div class="combat-toast" data-toast>Drag to move · Strike to attack</div>
+          <button class="upgrade-alert hidden" data-action="upgrade"><span>✦</span> UPGRADE READY <b>↗</b></button>
+        </div>
+        <div class="match-controls"><div class="vitals"><div class="control-info"><small>ENERGY</small><div class="energy-bar"><span data-energy-bar style="width: 72%"></span></div><b data-energy>72%</b></div><div class="control-info health-info"><small>HEALTH</small><div class="energy-bar"><span data-health-bar style="width: 100%"></span></div><b data-health>100%</b></div></div><div class="control-buttons"><button class="control-button" data-action="strike" aria-label="Strike">✦<small>STRIKE</small></button><button class="dash-button" data-action="dash" aria-label="Dash"><span>↯</span><small>DASH</small></button><button class="control-button" data-action="shield" aria-label="Shield">◇<small>GUARD</small></button></div></div>
+      </section>
+
+      <section class="screen upgrade-screen page-pad" id="upgrade-screen">
+        <header class="match-header"><button class="back-button" data-action="match" aria-label="Back to match">←</button><div class="match-title"><span>BETWEEN ROUNDS</span><strong>CHOOSE YOUR EDGE</strong></div><div class="upgrade-count">01 / 03</div></header>
+        <div class="upgrade-heading"><div class="eyebrow"><span class="live-dot"></span> MOMENTUM BONUS</div><h2>Make the next<br /><em>play yours.</em></h2><p>Pick one upgrade. Build a run that no rival has seen before.</p></div>
+        <div class="upgrade-cards">
+          <button class="upgrade-card upgrade-orange" data-upgrade="Volt Rush"><div class="upgrade-top"><span class="upgrade-number">01</span><span class="upgrade-icon">↯</span></div><div><small>MOBILITY</small><h3>Volt Rush</h3><p>Dash distance +40% and leave a bright shock trail.</p></div><span class="upgrade-arrow">↗</span></button>
+          <button class="upgrade-card upgrade-blue" data-upgrade="Prism Guard"><div class="upgrade-top"><span class="upgrade-number">02</span><span class="upgrade-icon">◇</span></div><div><small>DEFENSE</small><h3>Prism Guard</h3><p>Block the next hit and reflect a burst of arena energy.</p></div><span class="upgrade-arrow">↗</span></button>
+          <button class="upgrade-card upgrade-green" data-upgrade="Combo Bloom"><div class="upgrade-top"><span class="upgrade-number">03</span><span class="upgrade-icon">✦</span></div><div><small>SCORE</small><h3>Combo Bloom</h3><p>Every third pickup creates a bonus multiplier token.</p></div><span class="upgrade-arrow">↗</span></button>
+        </div>
+        <div class="upgrade-footer"><span>Current build</span><b data-build>Volt Rush</b><span class="footer-line"></span><small>Choose carefully — this run is yours.</small></div>
+      </section>
+
+      <section class="screen results-screen page-pad" id="results-screen">
+        <header class="topbar"><div class="brand-mark"><span class="brand-spark">✦</span><span>CLASH <i>CIRCUIT</i></span></div><div class="result-season">SEASON 04</div></header>
+        <div class="results-content"><div class="result-kicker"><span>✦</span> <span data-result-kicker>RUN COMPLETE</span> <span>✦</span></div><h2 data-result-title>That was<br /><em>clean.</em></h2><div class="result-trophy">♛</div><div class="result-score"><small>FINAL SCORE</small><strong data-final-score>1,820</strong><span data-result-note>+24 RANK POINTS</span></div><div class="result-stats"><div><small>COMBO PEAK</small><b>x<span data-final-combo>5</span></b></div><div><small>UPGRADE</small><b data-final-build>Volt Rush</b></div><div><small>RIVALS BEATEN</small><b data-final-rivals>0 / 4</b></div></div><button class="primary-button result-button" data-action="start">RUN IT BACK <span>↗</span></button><button class="secondary-button result-secondary" data-action="menu">BACK TO HANGAR</button></div>
+      </section>
+    </main>
+    <div class="modal hidden" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card"><button class="modal-close" data-action="close-modal" aria-label="Close">×</button><div class="eyebrow"><span class="live-dot"></span> CLASH CIRCUIT 1.0</div><h2 id="modal-title">Make your<br /><em>play.</em></h2><p data-modal-copy>Drag Nova through the arena. Strike nearby rivals, dash through danger, and pick an upgrade when the circuit lights up.</p><div class="modal-steps"><div><b>01</b><span>Move by dragging<br /><small>Touch or mouse</small></span></div><div><b>02</b><span>Strike & dash<br /><small>Build your combo</small></span></div><div><b>03</b><span>Choose an edge<br /><small>Shape your run</small></span></div></div><button class="primary-button" data-action="start-modal">LET'S PLAY <span>↗</span></button></div>
+    </div>
+    <script src="game.js" defer></script>
+  </body>
+</html>
