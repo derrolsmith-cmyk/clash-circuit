@@ -1,0 +1,8 @@
+[build]
+  publish = "netlify-preview"
+
+[context.deploy-preview]
+  publish = "netlify-preview"
+
+[context.branch-deploy]
+  publish = "netlify-preview"
